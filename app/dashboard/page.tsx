@@ -12,7 +12,9 @@ export default async function Dashboard() {
   return (
     <div className="flex flex-col justify-center h-auto gap-16 p-8">
       <Dropzone />
-      Dashboard
+     <div className="flex flex-col justify-center h-auto gap-16 p-8">
+      <h1 className="text-2xl font-bold">Your Files</h1>
+     </div>
     </div>
   )
 }

@@ -1,9 +1,39 @@
 "use client";
 import DropzoneComponent from "react-dropzone";
+import { useState } from "react";
+import { useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { Upload, FileX, AlertCircle, Check } from "lucide-react";
 
 export default function Dropzone() {
+
+  const [loading, setLoading] = useState(false);
+  const { isLoaded, isSignedIn, user } = useUser();
+
+  const onDrop = (acceptedFiles: File[]) => {
+    acceptedFiles.forEach((file) => {
+      const reader = new FileReader();
+
+      reader.onabort = () => console.log("file reading was aborted");
+      reader.onerror = () => console.log("file reading failed");
+      reader.onload = async () => {
+        await uploadPost(file);
+      }
+      reader.readAsArrayBuffer(file);
+    })
+  };
+
+  const uploadPost = async (file: File) => {
+    if (loading) return;
+    if (!user) return;
+
+    setLoading(true);
+
+    // do the upload
+
+    setLoading(false);
+  }
+
   const maxSize = 1024 * 1024 * 20; // 20MB
 
   return (
