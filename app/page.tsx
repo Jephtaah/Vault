@@ -12,8 +12,9 @@ export default function Home() {
             Secure File Vault
           </h1>
           <p className="text-lg text-muted-foreground text-center">
-            Vault keeps your data secure and private with advanced encryption.
-            Only you can access your passwords, notes, and documents.
+            Keep your files, passwords, and notes in one safe place. 
+            Only you can see or open them—nobody else has access. 
+            Your stuff stays private and protected here.
           </p>
         </div>
         <div className="flex flex-col items-center justify-center gap-2">
